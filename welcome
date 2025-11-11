@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Studios Downtown Cancún</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --turquesa: #00A8B4;
+            --arena: #FFB627;
+            --coral: #FF6B6B;
+            --fondo: #F7F9F9;
+            --texto: #2D3748;
+            --sombra: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* HEADER */
+        .hero {
+            position: relative;
+            height: 250px;
+            background: linear-gradient(rgba(0,168,180,0.3), rgba(0,168,180,0.5)), 
+                        url('https://i.imgur.com/REEMPLAZA-CON-TU-FOTO-FACHADA.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: var(--sombra);
+        }
+        
+        .hero-content h1 {
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* BOTONES DE ACCIÓN */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .action-btn {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--sombra);
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+            color: var(--texto);
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .action-btn i {
+            font-size: 2.5rem;
+            color: var(--turquesa);
+            margin-bottom: 10px;
+        }
+        
+        /* SECCIONES */
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--sombra);
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--turquesa);
+        }
+        
+        .section-header i {
+            font-size: 2rem;
+            color: var(--turquesa);
+            margin-right: 15px;
+        }
+        
+        .section h2 {
+            font-size: 1.5rem;
+            color: var(--turquesa);
+        }
+        
+        /* CARDS */
+        .card {
+            background: var(--fondo);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--arena);
+        }
+        
+        .card i {
+            color: var(--coral);
+            margin-right: 10px;
+        }
+        
+        /* NORMAS */
+        .norma {
+            display: flex;
+            align-items: center;
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--coral);
+        }
+        
+        .norma i {
+            font-size: 1.5rem;
+            color: var(--coral);
+            margin-right: 15px;
+        }
+        
+        .norma-ok {
+            background: #f0fff4;
+            border-left-color: #48bb78;
+        }
+        
+        .norma-ok i {
+            color: #48bb78;
+        }
+        
+        /* BOTONES */
+        .btn {
+            background: var(--turquesa);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #008a95;
+        }
+        
+        .btn-success {
+            background: #48bb78;
+        }
+        
+        .btn-danger {
+            background: var(--coral);
+        }
+        
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 1.8rem; }
+            .quick-actions { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PÁGINA 1: BIENVENIDA -->
+        <div id="bienvenida" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1><i class="fas fa-home"></i> Bienvenido</h1>
+                    <p>Tu hogar en el corazón de Cancún</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-user-check"></i> Hola, soy Mau Torres</h3>
+                <p>Tu anfitrión. Estoy aquí para ayudarte a tener una estancia increíble. ¡Disfruta tu estudio!</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-map-marker-alt"></i> Studios Downtown Cancún</h3>
+                <p><strong>Ciruela 3, 77509 Cancún, Q.R.</strong></p>
+                <button class="btn" onclick="window.open('https://maps.app.goo.gl/REEMPLAZA-CON-TU-LINK-MAPS', '_blank')">
+                    <i class="fas fa-directions"></i> Abrir en Google Maps
+                </button>
+            </div>
+        </div>
+
+        <!-- PÁGINA 2: ACCESO RÁPIDO -->
+        <div id="acceso" class="section">
+            <div class="section-header">
+                <i class="fas fa-key"></i>
+                <h2>Acceso al Edificio</h2>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-clock"></i> Horarios</h3>
+                <p><strong>Check-in:</strong> 15:00 hs</p>
+                <p><strong>Check-out:</strong> 11:00 hs</p>
+                <button class="btn btn-success" onclick="alert('Próximamente recibirás tus códigos por WhatsApp')">
+                    <i class="fas fa-whatsapp"></i> Recibir Códigos por WhatsApp
+                </button>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-lock"></i> Caja de Llaves</h3>
+                <p>Se encuentra <strong>a un lado de tu puerta</strong>.</p>
+                <img src="https://i.imgur.com/REEMPLAZA-CON-TU-FOTO-CAJA.jpg" style="width:100%; border-radius:10px; margin-top:10px;" alt="Caja de llaves">
+                <p style="margin-top:10px;"><strong>Recibirás el código el día de tu llegada.</strong></p>
+            </div>
+        </div>
+
+        <!-- PÁGINA 3: WI-FI -->
+        <div id="wifi" class="section">
+            <div class="section-header">
+                <i class="fas fa-wifi"></i>
+                <h2>Conéctate al WiFi</h2>
+            </div>
+            
+            <div class="card" style="text-align:center;">
+                <i class="fas fa-wifi" style="font-size:4rem; color:var(--turquesa);"></i>
+                <h3>Red: <strong>ciruela_PB</strong></h3>
+                <h3>Clave: <strong id="wifi-pass">ciruelaTRES</strong></h3>
+                <button class="btn" onclick="copyToClipboard()">
+                    <i class="fas fa-copy"></i> Copiar Contraseña
+                </button>
+            </div>
+            
+            <div class="card">
+                <i class="fas fa-info-circle"></i> <strong>Más velocidad:</strong> Evita descargas masivas de 8pm a 12am. ¡Gracias!
+            </div>
+        </div>
+
+        <!-- PÁGINA 4: TU ESTUDIO -->
+        <div id="estudio" class="section">
+            <div class="section-header">
+                <i class="fas fa-home"></i>
+                <h2>Tu Estudio</h2>
+            </div>
+            
+            <img src="https://i.imgur.com/REEMPLAZA-CON-TU-FOTO-INTERIOR.jpg" style="width:100%; border-radius:10px; margin-bottom:15px;" alt="Vista del studio">
+            
+            <div class="card">
+                <h3><i class="fas fa-lightbulb"></i> Luces & AC</h3>
+                <p><strong>Interruptor principal:</strong> Junto a la puerta</p>
+                <p><strong>AC:</strong> Mantén en 24°C para ahorro energético</p>
+                <p><strong>Agua caliente:</strong> Gira la llave completamente a la izquierda</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-tv"></i> Smart TV</h3>
+                <p>Usa tus propias cuentas de <strong>Netflix, Prime Video</strong></p>
+                <p><strong>Recordatorio:</strong> Cierra sesión al irte</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-broom"></i> Limpieza Extra</h3>
+                <p>¿Necesitas escoba, trapeador o productos?</p>
+                <p><strong>Bodega:</strong> Planta baja, al lado de las escaleras (puerta metálica)</p>
+                <button class="btn" onclick="alert('Llave: disponible en recepción')">
+                    <i class="fas fa-key"></i> Solicitar Acceso
+                </button>
+            </div>
+        </div>
+
+        <!-- PÁGINA 5: ÁREAS COMUNES -->
+        <div id="comunes" class="section">
+            <div class="section-header">
+                <i class="fas fa-building"></i>
+                <h2>Áreas Comunes</h2>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-swimming-pool"></i> Roof Top con Alberca</h3>
+                <img src="https://i.imgur.com/REEMPLAZA-CON-TU-FOTO-ROOFTOP.jpg" style="width:100%; border-radius:10px; margin:10px 0;" alt="Roof top">
+                <p><strong>Horario:</strong> 9:00 AM - 9:00 PM</p>
+                <p><i class="fas fa-umbrella-beach"></i> <strong>Regla:</strong> Devuelve todo lo que lleves</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-tshirt"></i> Lavandería</h3>
+                <img src="https://i.imgur.com/REEMPLAZA-CON-TU-FOTO-LAVANDERIA.jpg" style="width:100%; border-radius:10px; margin:10px 0;" alt="Lavandería">
+                <p><strong>Disponible:</strong> Cuando el personal no la esté usando</p>
+                <p><i class="fas fa-clock"></i> Pregunta primero: <a href="tel:+525538888500">55-3888-8500</a></p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-car"></i> Estacionamiento</h3>
+                <p><strong>Espacio limitado</strong> - Pregunta disponibilidad al llegar</p>
+            </div>
+        </div>
+
+        <!-- PÁGINA 6: NORMAS DE LA CASA -->
+        <div id="normas" class="section">
+            <div class="section-header">
+                <i class="fas fa-clipboard-list"></i>
+                <h2>Normas de la Casa</h2>
+            </div>
+            
+            <div class="norma">
+                <i class="fas fa-users-slash"></i>
+                <div><strong>Después de 8:00 PM:</strong> No se permiten visitas no registradas</div>
+            </div>
+            
+            <div class="norma">
+                <i class="fas fa-volume-mute"></i>
+                <div><strong>Volumen bajo:</strong> No gritar en pasillos, respeta el silencio</div>
+            </div>
+            
+            <div class="norma">
+                <i class="fas fa-smoking-ban"></i>
+                <div><strong>Prohibido fumar</strong> dentro del estudio y pasillos</div>
+            </div>
+            
+            <div class="norma">
+                <i class="fas fa-bed"></i>
+                <div><strong>No uses bronceador</strong> en la cama. Mancha las sábanas</div>
+            </div>
+            
+            <div class="norma">
+                <i class="fas fa-shoe-prints"></i>
+                <div><strong>No limpies zapatos</strong> en los tapetes de baño</div>
+            </div>
+            
+            <div class="card" style="background:#fff3cd;">
+                <h3><i class="fas fa-trash-alt"></i> Basura</h3>
+                <p>Vacía el bote en los contenedores grandes ubicados:</p>
+                <p><strong>Fondo del pasillo, a la izquierda (Planta Baja)</strong></p>
+            </div>
+            
+            <div class="card" style="background:#f8d7da;">
+                <h3><i class="fas fa-exclamation-triangle"></i> Cargos Extra</h3>
+                <p><strong>$20 USD</strong> por: llaves perdidas, toallas/sábanas dañadas, fumar</p>
+                <p><i class="fas fa-heart"></i> Valoramos la honestidad. Si algo se rompe, avísanos</p>
+            </div>
+        </div>
+
+        <!-- PÁGINA 7: CHECK-OUT -->
+        <div id="checkout" class="section">
+            <div class="section-header">
+                <i class="fas fa-sign-out-alt"></i>
+                <h2>Check-Out Express</h2>
+            </div>
+            
+            <div class="card" style="text-align:center;">
+                <i class="fas fa-clock" style="font-size:3rem; color:var(--coral);"></i>
+                <h3>Hora límite: <strong>11:00 AM</strong></h3>
+                <p>¿Necesitas más tiempo? <strong>Late check-out sujeto a disponibilidad</strong></p>
+                <button class="btn" onclick="window.open('https://wa.me/525538888500?text=Hola, solicito late check-out para el studio', '_blank')">
+                    <i class="fab fa-whatsapp"></i> Solicitar Late Check-Out
+                </button>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-tasks"></i> 3 Pasos Simples:</h3>
+                <p>1. <strong>Apaga</strong> luces, ventilador y AC</p>
+                <p>2. <strong>Deja las llaves</strong> sobre la mesa</p>
+                <p>3. <strong>Cierra sin seguro</strong> (solo jala la puerta)</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-suitcase"></i> ¿Vuelo tarde?</h3>
+                <p><strong>Almacén de maletas gratuito:</strong></p>
+                <p>Planta baja, abajo de las escaleras (puerta metálica blanca)</p>
+                <img src="https://i.imgur.com/REEMPLAZA-CON-TU-FOTO-ALMACEN.jpg" style="width:100%; border-radius:10px; margin-top:10px;" alt="Almacén">
+            </div>
+            
+            <div class="card" style="background:#e7f3ff;">
+                <i class="fas fa-search"></i> <strong>Revisa todo:</strong> No nos hacemos responsables por objetos olvidados. No enviamos artículos perdidos.
+            </div>
+        </div>
+
+        <!-- PÁGINA 8: GUÍA LOCAL -->
+        <div id="guia" class="section">
+            <div class="section-header">
+                <i class="fas fa-map-marked-alt"></i>
+                <h2>Guía Local de Mau</h2>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-utensils"></i> Para Comer HOY (5 min caminando)</h3>
+                
+                <div style="margin-top:15px;">
+                    <h4>🌮 Mercado del Arte Mexicano 28</h4>
+                    <p>Av. Tankah 25, 77509</p>
+                    <button class="btn" style="background:var(--arena); margin-top:5px;" onclick="window.open('https://maps.google.com/?q=Mercado+del+Arte+Mexicano+28+Cancun', '_blank')">
+                        <i class="fas fa-directions"></i> Llevarme
+                    </button>
+                </div>
+                
+                <div style="margin-top:15px;">
+                    <h4>🐟 Las Pescadillas Las Palapas</h4>
+                    <p>Alcatraces 38, Centro</p>
+                    <button class="btn" style="background:var(--arena); margin-top:5px;" onclick="window.open('https://maps.google.com/?q=Las+Pescadillas+Las+Palapas+Cancun', '_blank')">
+                        <i class="fas fa-directions"></i> Llevarme
+                    </button>
+                </div>
+                
+                <div style="margin-top:15px;">
+                    <h4>🌱 BaoVegan</h4>
+                    <p>Hotel Coral, Av Sunyaxchen 30</p>
+                    <button class="btn" style="background:var(--arena); margin-top:5px;" onclick="window.open('https://maps.google.com/?q=BaoVegan+Cancun', '_blank')">
+                        <i class="fas fa-directions"></i> Llevarme
+                    </button>
+                </div>
+                
+                <div style="margin-top:15px;">
+                    <h4>👵 La Casa de los Abuelos</h4>
+                    <p>Av. Cobá SM 36</p>
+                    <button class="btn" style="background:var(--arena); margin-top:5px;" onclick="window.open('https://maps.google.com/?q=La+Casa+de+los+Abuelos+Cancun', '_blank')">
+                        <i class="fas fa-directions"></i> Llevarme
+                    </button>
+                </div>
+                
+                <div style="margin-top:15px;">
+                    <h4>⚓ Puerto Santo</h4>
+                    <p>Puerto Juárez</p>
+                    <button class="btn" style="background:var(--arena); margin-top:5px;" onclick="window.open('https://maps.google.com/?q=Puerto+Santo+Cancun', '_blank')">
+                        <i class="fas fa-directions"></i> Llevarme
+                    </button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-shopping-cart"></i> Supermercado</h3>
+                <h4>🛒 Walmart</h4>
+                <p>Supermanzana 21, 77505</p>
+                <p><i class="fas fa-clock"></i> Horario: 7:00 AM - 11:00 PM</p>
+                <button class="btn" style="background:var(--turquesa);" onclick="window.open('https://maps.google.com/?q=Walmart+Supermanzana+21+Cancun', '_blank')">
+                    <i class="fas fa-directions"></i> 7 min en coche
+                </button>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-pills"></i> Farmacia / Hospital</h3>
+                <p><strong>Farmacias Del Ahorro:</strong> Uxmal MZ-16 (5 min)</p>
+                <p><strong>Hospital Azura:</strong> Av Sunyaxchen 59-6 (Emergencias)</p>
+                <button class="btn btn-danger" onclick="window.open('tel:+5255388888500')">
+                    <i class="fas fa-phone"></i> Llama a Emergencias
+                </button>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-star"></i> Experiencias Imperdibles</h3>
+                <p>🏖️ <strong>Playa Delfines:</strong> Mejor playa pública (Zona Hotelera)</p>
+                <p>🏛️ <strong>Zona Arqueológica EL REY:</strong> Ruinas mayas en la Zona Hotelera</p>
+                <p>⛪ <strong>Santuario Maria Desatadora:</strong> Lugar espiritual único</p>
+                <p>🌴 <strong>Isla Mujeres:</strong> Ferry desde Puerto Juárez</p>
+            </div>
+        </div>
+
+        <!-- PÁGINA 9: EMERGENCIAS -->
+        <div id="emergencias" class="section">
+            <div class="section-header">
+                <i class="fas fa-ambulance"></i>
+                <h2>Emergencias</h2>
+            </div>
+            
+            <div style="display:grid; gap:15px;">
+                <button class="btn btn-danger" style="font-size:1.2rem;" onclick="window.open('tel:+5255388888500')">
+                    <i class="fas fa-phone"></i> Mau Torres: +52 55-3888-8500
+                </button>
+                
+                <button class="btn btn-danger" onclick="window.open('tel:+529998106060')">
+                    <i class="fas fa-ambulance"></i> Cruz Roja Cancún
+                </button>
+                
+                <button class="btn" onclick="window.open('https://maps.google.com/?q=Hospital+Azura+Cancun', '_blank')">
+                    <i class="fas fa-hospital"></i> Hospital Azura
+                </button>
+                
+                <button class="btn" onclick="window.open('https://maps.google.com/?q=Cruz+Roja+Mexicana+Delegación+Cancún', '_blank')">
+                    <i class="fas fa-map-marker-alt"></i> Dirección Cruz Roja
+                </button>
+            </div>
+            
+            <div class="card" style="margin-top:20px;">
+                <h3><i class="fas fa-exclamation-circle"></i> ¿Problemas en el studio?</h3>
+                <p>1. Apaga y enciende el breaker (interruptor gris en pared)</p>
+                <p>2. Revisa que todo esté bien enchufado</p>
+                <p>3. <strong>¿No funciona? Llama a Mau:</strong> +52 55-3888-8500</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENÚ INFERIOR FIJO -->
+    <div style="position:fixed; bottom:0; left:0; right:0; background:white; padding:10px; box-shadow:0 -2px 10px rgba(0,0,0,0.1); z-index:1000;">
+        <div style="display:flex; justify-content:space-around; max-width:600px; margin:0 auto;">
+            <button onclick="showSection('bienvenida')" style="background:none; border:none; color:var(--turquesa); text-align:center; cursor:pointer;">
+                <i class="fas fa-home" style="font-size:1.5rem; display:block;"></i>
+                <small>Inicio</small>
+            </button>
+            <button onclick="showSection('acceso')" style="background:none; border:none; color:var(--turquesa); text-align:center; cursor:pointer;">
+                <i class="fas fa-key" style="font-size:1.5rem; display:block;"></i>
+                <small>Acceso</small>
+            </button>
+            <button onclick="showSection('wifi')" style="background:none; border:none; color:var(--turquesa); text-align:center; cursor:pointer;">
+                <i class="fas fa-wifi" style="font-size:1.5rem; display:block;"></i>
+                <small>WiFi</small>
+            </button>
+            <button onclick="showSection('normas')" style="background:none; border:none; color:var(--turquesa); text-align:center; cursor:pointer;">
+                <i class="fas fa-clipboard-list" style="font-size:1.5rem; display:block;"></i>
+                <small>Normas</small>
+            </button>
+            <button onclick="showSection('checkout')" style="background:none; border:none; color:var(--coral); text-align:center; cursor:pointer;">
+                <i class="fas fa-sign-out-alt" style="font-size:1.5rem; display:block;"></i>
+                <small>Salir</small>
+            </button>
+        </div>
+    </div>
+
+    <div style="height:80px;"></div> <!-- Espacio para el menú fijo -->
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+        
+        function copyToClipboard() {
+            const text = document.getElementById('wifi-pass').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('¡Contraseña copiada! Ahora pégala en WiFi');
+            });
+        }
+        
+        // Al cargar, mostrar bienvenida
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('bienvenida');
+        });
+    </script>
+</body>
+</html>
